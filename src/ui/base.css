@@ -1,0 +1,336 @@
+/*
+ * The look: a painted steel frame. One flat paint colour, black-green ink, thick rules, square
+ * corners, and wide heavy lettering like a down-tube decal. Orange is for the one thing to do next.
+ */
+:root {
+  --paint: #a6dccd;
+  --paint-deep: #7cc4b1;
+  --paint-pale: #e4f4ef;
+  --white: #ffffff;
+  --ink: #10231e;
+  --ink-soft: #46605a;
+  --orange: #c9360a;
+  --orange-deep: #a22a06;
+  --rule: 2px solid var(--ink);
+  --hairline: 1px solid #b9cfc8;
+  --hatch: repeating-linear-gradient(-45deg, var(--ink) 0 2px, transparent 2px 7px);
+  --page: 72rem;
+  --gap: clamp(1rem, 0.7rem + 1.4vw, 2rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 1rem;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  color: var(--ink);
+  font:
+    400 1.0625rem / 1.5 "Archivo",
+    system-ui,
+    sans-serif;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+ul[class],
+ol[class] {
+  list-style: none;
+}
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+h1,
+h2 {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.1rem, 1.3rem + 3.6vw, 4rem);
+}
+h2 {
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+}
+h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+}
+.wrap {
+  width: 100%;
+  max-width: var(--page);
+  margin-inline: auto;
+  padding-inline: var(--gap);
+}
+
+/* Times and prices: narrow, heavy, and lined up. */
+.figure {
+  font-stretch: 78%;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.soft {
+  color: var(--ink-soft);
+}
+.small {
+  font-size: 0.9375rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.skip {
+  position: absolute;
+  left: var(--gap);
+  top: -4rem;
+  z-index: 10;
+  background: var(--ink);
+  color: var(--white);
+  padding: 0.75rem 1rem;
+}
+.skip:focus {
+  top: 0.5rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.6rem 1.35rem;
+  border: 2px solid var(--orange);
+  border-radius: 0;
+  background: var(--orange);
+  color: var(--white);
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover {
+  background: var(--orange-deep);
+  border-color: var(--orange-deep);
+}
+.button.plain {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.button.plain:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+.button.little {
+  min-height: 2.75rem;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.9375rem;
+}
+.button:active {
+  transform: translateY(1px);
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+.field label,
+.field legend {
+  font-weight: 700;
+}
+.field .hint {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+.field .error {
+  color: var(--orange-deep);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.6rem 0.75rem;
+  border: var(--rule);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  appearance: none;
+}
+textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--orange-deep);
+  box-shadow: inset 4px 0 0 var(--orange-deep);
+}
+
+.notice {
+  border: var(--rule);
+  border-left-width: 10px;
+  padding: 1rem 1.15rem;
+  background: var(--white);
+  display: grid;
+  gap: 0.35rem;
+}
+.notice.bad {
+  border-color: var(--orange-deep);
+}
+.notice.good {
+  background: var(--paint-pale);
+}
+
+.demo-bar {
+  background: var(--ink);
+  color: var(--white);
+  font-size: 0.9375rem;
+}
+.demo-bar .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  align-items: center;
+}
+.demo-bar p {
+  margin-right: auto;
+  padding-block: 0.6rem;
+}
+.demo-bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+.demo-bar a {
+  padding-block: 0.6rem;
+}
+.demo-bar a[aria-current] {
+  color: var(--paint);
+  font-weight: 700;
+}
+.demo-bar :focus-visible {
+  outline-color: var(--paint);
+  outline-offset: 0;
+}
+
+.shop-bar {
+  border-bottom: var(--rule);
+}
+.shop-bar.on-paint {
+  background: var(--paint);
+  border-bottom: 0;
+}
+.shop-bar .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  align-items: center;
+  min-height: 4.25rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  margin-right: auto;
+  text-decoration: none;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.01em;
+}
+.brand svg {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+
+.foot {
+  border-top: var(--rule);
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-block: 1.5rem;
+}
+.foot .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 2rem;
+}
+.foot p:first-child {
+  margin-right: auto;
+}
+
+.message-page {
+  padding-block: clamp(2.5rem, 7vw, 5rem);
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  max-width: 42rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button,
+  a {
+    transition:
+      background-color 120ms,
+      color 120ms,
+      border-color 120ms;
+  }
+}
