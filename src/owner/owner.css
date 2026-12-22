@@ -222,9 +222,11 @@
 .o-short .o-line:nth-of-type(2) {
   display: none;
 }
+/* Stops at the edge of the day, so it never strikes through what is written there. */
 .o-now {
   position: absolute;
-  inset-inline: 0;
+  inset-inline: 0 auto;
+  width: 4.6rem;
   top: calc(var(--at) * var(--q));
   border-top: 3px solid var(--orange);
   pointer-events: none;

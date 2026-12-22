@@ -41,7 +41,8 @@ export const Ticket: FC<TicketProps> = ({ shop, demo, booking, token, now, justB
             justBooked && (
               <p>
                 We wrote a confirmation to {booking.customerEmail}.
-                {demo && " This is a demo, so nothing is sent: it sits in the owner’s outbox."}
+                {demo &&
+                  " This is a demo, so nothing is sent. You can read it on the owner’s Emails page."}
               </p>
             )
           )}

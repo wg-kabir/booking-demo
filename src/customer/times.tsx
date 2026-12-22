@@ -218,7 +218,11 @@ const NothingFree: FC<{ engine: Engine; service: Service; day: Day; closed: bool
   const { phone } = engine.shop();
   return (
     <div class="notice c-none">
-      <h3>{closed ? "The shop is closed this day." : "Nothing free on this day."}</h3>
+      <h3>
+        {closed
+          ? "The shop is closed this day."
+          : `No ${formatMinutes(service.minutes)} gap left on this day.`}
+      </h3>
       {next ? (
         <p>
           <a class="button" href={`/book/${service.id}?day=${next}`}>

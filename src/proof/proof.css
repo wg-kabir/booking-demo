@@ -21,7 +21,7 @@
 /* Fifty tiles that share their edges, like a sheet of tickets. */
 .p-riders {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   border: solid var(--ink);
   border-width: 2px 0 0 2px;
 }
@@ -110,5 +110,14 @@
       opacity: 0;
       transform: scale(0.94);
     }
+  }
+}
+
+@media (max-width: 22rem) {
+  .p-riders li {
+    padding-inline: 0.3rem;
+  }
+  .p-riders .small {
+    font-size: 0.8125rem;
   }
 }

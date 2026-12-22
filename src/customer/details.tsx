@@ -30,15 +30,16 @@ const labels: Record<keyof Typed, string> = {
 export const Details: FC<DetailsProps> = (props) => {
   const { shop, demo, service, slot, typed, errors = {}, lost } = props;
   const action = `/book/${service.id}/${slot.startsAt}`;
+  const heading = lost ? "Pick another time" : "Your details";
   const wrong = Object.entries(errors) as [keyof BookRequest, string][];
   return (
-    <Page title="Your details" shop={shop} demo={demo} side="customer" script="customer">
+    <Page title={heading} shop={shop} demo={demo} side="customer" script="customer">
       <div class="wrap c-details">
         <header class="c-head">
           <a class="c-back" href={`/book/${service.id}?day=${dayOf(slot.startsAt, shop.timeZone)}`}>
             Other times
           </a>
-          <h1>{lost ? "Pick another time" : "Your details"}</h1>
+          <h1>{heading}</h1>
         </header>
         <aside class="c-summary" data-lost={lost ? "" : undefined} aria-label="Your booking">
           <p class="c-what">{service.name}</p>
