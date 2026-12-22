@@ -67,6 +67,7 @@ it("writes times, days, lengths and prices the way people do", () => {
   expect(time.zoneLabel(time.instantAt("2027-06-01", 570, zone), zone)).toBe("CDT");
   expect(time.formatMinutes(90)).toBe("1 hr 30 min");
   expect(time.formatPrice(1250)).toBe("$12.50");
+  expect(time.formatPrice(130500)).toBe("$1,305");
   expect(time.parseClock("24:00")).toBeUndefined();
   expect(time.clockText(570)).toBe("09:30");
 });

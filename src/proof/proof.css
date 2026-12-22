@@ -1,0 +1,114 @@
+.p-top {
+  background: var(--paint);
+  border-bottom: var(--rule);
+  padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(2rem, 5vw, 4rem);
+}
+.p-top h1 {
+  max-width: 16ch;
+}
+.p-lead {
+  max-width: 38rem;
+  margin-block: 1.1rem 1.6rem;
+  font-size: 1.1875rem;
+}
+
+.p-result {
+  display: grid;
+  gap: 2rem;
+  padding-top: 2rem;
+}
+
+/* Fifty tiles that share their edges, like a sheet of tickets. */
+.p-riders {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border: solid var(--ink);
+  border-width: 2px 0 0 2px;
+}
+.p-riders li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 4.25rem;
+  padding: 0.45rem 0.6rem;
+  border: solid var(--ink);
+  border-width: 0 2px 2px 0;
+}
+.p-riders .figure {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.p-waiting {
+  color: var(--ink-soft);
+}
+.p-taken {
+  color: var(--ink-soft);
+  background: linear-gradient(#fffffff0, #fffffff0), var(--hatch);
+}
+.p-booked {
+  background: var(--orange);
+  color: var(--white);
+  font-weight: 700;
+}
+.p-failed {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.p-count {
+  display: grid;
+  gap: 0 2rem;
+}
+.p-count div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.6rem;
+  border-bottom: var(--hairline);
+}
+.p-count dd {
+  font-size: 2rem;
+  line-height: 1;
+}
+.p-count p {
+  padding-top: 0.9rem;
+  font-weight: 700;
+}
+
+.p-why {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 40rem;
+}
+
+@media (min-width: 48rem) {
+  .p-riders {
+    grid-template-columns: repeat(10, 1fr);
+  }
+  .p-result {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4rem;
+  }
+  .p-riders {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .p-taken,
+  .p-booked {
+    animation: p-answer 220ms both;
+    animation-delay: calc(var(--n) * 14ms);
+  }
+  .p-booked {
+    animation-duration: 420ms;
+    animation-delay: 850ms;
+  }
+  @keyframes p-answer {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+  }
+}

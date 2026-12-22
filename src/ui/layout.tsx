@@ -14,14 +14,14 @@ interface PageProps {
   /** Links or buttons at the right of the shop bar. */
   nav?: Child;
   /** Loads /assets/<script>.js, which may only improve the page. */
-  script?: "customer" | "owner" | "proof";
+  script?: "customer" | "owner";
   children?: Child;
 }
 
 const sides = [
-  ["customer", "/", "Customer side"],
-  ["owner", "/owner", "Owner side"],
-  ["proof", "/proof", "Try to double-book it"],
+  ["customer", "/", "Customer"],
+  ["owner", "/owner", "Owner"],
+  ["proof", "/proof", "Double-booking test"],
 ] as const;
 
 export const Page: FC<PageProps> = (props) => (

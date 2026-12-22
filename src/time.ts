@@ -141,6 +141,10 @@ export function formatMinutes(minutes: number): string {
     .join(" ");
 }
 
-/** "$85" or "$12.50". */
+/** "$85", "$12.50" or "$1,305". */
 export const formatPrice = (cents: number): string =>
-  `$${cents % 100 === 0 ? cents / 100 : (cents / 100).toFixed(2)}`;
+  (cents / 100).toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
+  });

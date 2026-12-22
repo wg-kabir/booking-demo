@@ -20,7 +20,7 @@ carry on with what you have. Don't edit it.
 | Booking engine and database | `src/engine/` | `test/engine/` |
 | Customer pages | `src/customer/` | `test/customer/` |
 | Owner pages | `src/owner/` | `test/owner/` |
-| Wiring, scripts, race page | `src/app.tsx`, `src/server.ts`, `src/proof/`, `scripts/` | `test/app/` |
+| Wiring, scripts, race page | `src/app.tsx`, `src/server.ts`, `src/config.ts`, `src/proof/`, `scripts/` | `test/app/` |
 
 `src/contract.ts` is the agreement between the parts. Pages talk to the `Engine` interface and
 nothing else: no SQL outside `src/engine/`.

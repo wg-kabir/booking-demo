@@ -334,3 +334,11 @@ textarea[aria-invalid="true"] {
       border-color 120ms;
   }
 }
+
+@media (max-width: 40rem) {
+  .demo-bar p {
+    flex-basis: 100%;
+    padding-bottom: 0;
+    color: var(--paint);
+  }
+}

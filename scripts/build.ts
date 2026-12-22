@@ -27,7 +27,6 @@ export async function buildAll(): Promise<void> {
         site: "src/ui/site.css",
         customer: "src/customer/customer.client.ts",
         owner: "src/owner/owner.client.ts",
-        proof: "src/proof/proof.client.ts",
       },
       outdir: "dist/assets",
       bundle: true,

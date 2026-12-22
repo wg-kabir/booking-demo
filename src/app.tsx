@@ -4,9 +4,10 @@ import { secureHeaders } from "hono/secure-headers";
 import type { OwnerDeps } from "./contract.ts";
 import { customerRoutes } from "./customer/routes.tsx";
 import { ownerRoutes } from "./owner/routes.tsx";
+import { proofRoutes, type Send } from "./proof/routes.tsx";
 import { MessagePage } from "./ui/layout.tsx";
 
-export function createApp(deps: OwnerDeps): Hono {
+export function createApp(deps: OwnerDeps & { sendToSelf?: Send }): Hono {
   const app = new Hono();
   app.use(
     secureHeaders({
@@ -26,6 +27,15 @@ export function createApp(deps: OwnerDeps): Hono {
 
   app.route("/owner", ownerRoutes(deps));
   app.route("/", customerRoutes(deps));
+  if (deps.demo) {
+    const send: Send = async (path, form) =>
+      app.request(path, {
+        method: "POST",
+        body: form,
+        headers: { Origin: "http://localhost" },
+      });
+    app.route("/proof", proofRoutes({ engine: deps.engine, send: deps.sendToSelf ?? send }));
+  }
 
   app.notFound((c) =>
     c.html(
