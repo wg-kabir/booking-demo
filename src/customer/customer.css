@@ -1,0 +1,703 @@
+/* ---- Shared by the booking pages ---- */
+
+.c-head {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  padding-block: 1.25rem;
+}
+.c-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+.c-back::before {
+  content: "←";
+}
+
+/* ---- Home: the painted panel and the price list ---- */
+
+.c-hero {
+  background: var(--paint);
+  border-bottom: var(--rule);
+  overflow: hidden;
+}
+.c-hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1rem 1.25rem;
+}
+.c-pitch {
+  display: grid;
+  gap: 0.9rem;
+  align-content: center;
+  max-width: 34rem;
+}
+.c-hero h1 {
+  font-size: clamp(2.2rem, 1rem + 4.6vw, 4.25rem);
+  line-height: 0.96;
+}
+.c-bike {
+  align-self: end;
+  width: 100%;
+  max-width: 34rem;
+  justify-self: center;
+}
+.c-bike .bike {
+  display: block;
+  width: 100%;
+  height: auto;
+  stroke: var(--ink);
+}
+.c-bike .bike-stand {
+  stroke: var(--paint-deep);
+}
+.c-bike .bike [data-part] {
+  transition: stroke 120ms;
+}
+.c-shop:has(.c-price[data-part="tyre"]:is(:hover, :focus-visible)) .bike [data-part="tyre"],
+.c-shop:has(.c-price[data-part="brakes"]:is(:hover, :focus-visible)) .bike [data-part="brakes"],
+.c-shop:has(.c-price[data-part="wheel"]:is(:hover, :focus-visible)) .bike [data-part="wheel"],
+.c-shop:has(.c-price[data-part="drivetrain"]:is(:hover, :focus-visible))
+  .bike
+  [data-part="drivetrain"],
+.c-shop:has(.c-price[data-part="whole"]:is(:hover, :focus-visible)) .bike [data-part] {
+  stroke: var(--orange);
+}
+@media (min-width: 56rem) {
+  .c-hero .wrap {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 2rem;
+    padding-block: 0.5rem 1.5rem;
+  }
+}
+
+.c-services {
+  padding-top: clamp(1.5rem, 4vw, 2.75rem);
+}
+.c-prices {
+  margin-top: 1rem;
+  border-top: 6px solid var(--ink);
+}
+.c-prices li {
+  border-bottom: var(--rule);
+}
+.c-price {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name cost"
+    "blurb blurb"
+    "length length";
+  gap: 0.2rem 1rem;
+  align-items: baseline;
+  padding: 1rem 0.5rem;
+  text-decoration: none;
+}
+.c-price:hover,
+.c-price:focus-visible {
+  background: var(--paint-pale);
+  box-shadow: inset 8px 0 0 var(--orange);
+  padding-left: 1.25rem;
+}
+.c-price:focus-visible {
+  outline-offset: -3px;
+}
+.c-name {
+  grid-area: name;
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-stretch: 118%;
+  line-height: 1.15;
+}
+.c-blurb {
+  grid-area: blurb;
+}
+.c-length {
+  grid-area: length;
+  color: var(--ink-soft);
+}
+.c-cost {
+  grid-area: cost;
+  justify-self: end;
+  font-size: 2rem;
+  line-height: 1;
+}
+@media (min-width: 48rem) {
+  .c-price {
+    grid-template-columns: 16rem minmax(0, 1fr) 7rem 6rem;
+    grid-template-areas: "name blurb length cost";
+    padding-block: 1.25rem;
+    align-items: center;
+  }
+  .c-length {
+    justify-self: end;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .c-price {
+    transition: padding 120ms;
+  }
+}
+
+.c-hours {
+  display: grid;
+  gap: 1.5rem;
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+}
+.c-hours > div {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+.c-hours dl {
+  border-top: var(--rule);
+}
+.c-hours dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding-block: 0.45rem;
+  border-bottom: var(--hairline);
+}
+@media (min-width: 48rem) {
+  .c-hours {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+/* ---- Times: the week and the stand strip ---- */
+
+.c-times {
+  max-width: 60rem;
+}
+.c-turn a {
+  padding-block: 0.6rem;
+}
+.c-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border: var(--rule);
+  border-right-width: 0;
+}
+.c-days a {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  height: 100%;
+  padding: 0.5rem 0.1rem;
+  border-right: var(--rule);
+  text-decoration: none;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+.c-days a:hover {
+  background: var(--paint-pale);
+}
+.c-days a:focus-visible {
+  outline-offset: -5px;
+}
+.c-date {
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+.c-state {
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-stretch: 75%;
+}
+.c-days a[data-state="free"] {
+  background: var(--paint);
+}
+.c-days a[data-state="closed"] {
+  color: var(--ink-soft);
+}
+.c-days a[data-state="full"] {
+  background: repeating-linear-gradient(-45deg, #cfdcd8 0 2px, transparent 2px 7px);
+}
+.c-days a[data-state="full"] .c-date {
+  text-decoration: line-through;
+}
+.c-days a[data-state="full"] .c-state {
+  background: var(--white);
+  padding-inline: 0.2rem;
+}
+.c-days a[aria-current] {
+  background: var(--ink);
+  color: var(--white);
+}
+.c-days a[aria-current] .c-state {
+  background: none;
+}
+.c-turn {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3rem;
+  font-weight: 600;
+}
+.c-turn span {
+  order: -1;
+  margin-right: auto;
+}
+.c-times section {
+  padding-top: 1.25rem;
+}
+.c-zone {
+  margin-top: 0.3rem;
+}
+
+/*
+ * The strip is the first thing in .c-day, at its very top. A ghost inside a time link is positioned
+ * against .c-day too, so nothing between the two may be positioned.
+ */
+.c-day {
+  --bar: 4rem;
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.c-bar {
+  position: relative;
+  height: var(--bar);
+  border: var(--rule);
+  background: var(--white);
+}
+.c-bar span {
+  position: absolute;
+  inset-block: 0;
+  left: var(--from);
+  width: var(--len);
+}
+.c-open,
+.c-key-free::before {
+  background: var(--paint);
+}
+.c-held,
+.c-key-held::before {
+  background: var(--hatch), var(--white);
+}
+.c-bar .c-held {
+  border-inline: 2px solid var(--ink);
+}
+.c-gone,
+.c-key-gone::before {
+  background: #d5dedb;
+}
+.c-marks {
+  position: relative;
+  height: 1.75rem;
+  font-size: 0.875rem;
+}
+.c-marks span {
+  position: absolute;
+  top: 0;
+  left: var(--from);
+  padding-top: 0.55rem;
+  translate: -50%;
+  line-height: 1;
+  white-space: nowrap;
+}
+.c-marks span::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 0.4rem;
+  border-left: 2px solid var(--ink);
+}
+.c-marks span:first-child,
+.c-marks span:last-child {
+  translate: none;
+}
+.c-marks span:first-child::before {
+  left: 0;
+}
+.c-marks span:last-child:not(:first-child) {
+  translate: -100%;
+}
+.c-marks span:last-child:not(:first-child)::before {
+  left: calc(100% - 2px);
+}
+.c-marks small {
+  font-size: 0.75em;
+}
+.c-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.25rem;
+}
+.c-swatch::before {
+  content: "";
+  display: inline-block;
+  width: 1.1rem;
+  height: 0.8rem;
+  margin-right: 0.4rem;
+  border: 1px solid var(--ink);
+}
+.c-ghost {
+  display: none;
+  position: absolute;
+  top: -5px;
+  left: var(--from);
+  width: var(--len);
+  height: calc(var(--bar) + 10px);
+  border: 2px solid var(--ink);
+  background: var(--orange);
+  pointer-events: none;
+}
+.c-time:hover .c-ghost,
+.c-time:focus-visible .c-ghost {
+  display: block;
+}
+.c-half h3 {
+  padding-bottom: 0.5rem;
+}
+.c-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 0.6rem;
+}
+.c-time {
+  display: grid;
+  padding: 0.6rem 0.8rem;
+  border: var(--rule);
+  text-decoration: none;
+  line-height: 1.2;
+}
+.c-time:hover,
+.c-time:focus-visible {
+  background: var(--ink);
+  color: var(--white);
+}
+.c-start {
+  font-size: 1.5rem;
+}
+.c-until {
+  font-size: 0.8125rem;
+}
+.c-none {
+  justify-items: start;
+  gap: 0.75rem;
+}
+@media (min-width: 48rem) {
+  .c-day {
+    --bar: 5rem;
+  }
+}
+
+/* ---- Details ---- */
+
+.c-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 3rem;
+  max-width: 60rem;
+}
+.c-summary {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.15rem 1rem;
+  align-content: start;
+  margin-inline: calc(-1 * var(--gap));
+  padding: 0.75rem var(--gap);
+  background: var(--paint);
+  border-block: var(--rule);
+  line-height: 1.35;
+}
+.c-what {
+  grid-column: 1;
+  font-weight: 800;
+  font-stretch: 118%;
+  font-size: 1.2rem;
+}
+.c-when {
+  grid-column: 1;
+}
+.c-when .figure {
+  font-size: 1.2rem;
+}
+.c-summary .c-cost-line {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  justify-items: end;
+  align-content: center;
+}
+.c-cost-line .figure {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+.c-summary .c-zone {
+  display: none;
+}
+.c-unavailable {
+  grid-column: 1;
+  justify-self: start;
+  padding-inline: 0.4rem;
+  background: var(--orange-deep);
+  color: var(--white);
+  font-weight: 700;
+}
+.c-summary[data-lost] {
+  position: static;
+  background: #edf1f0;
+}
+.c-summary[data-lost] .c-when {
+  text-decoration: line-through;
+}
+.c-form {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 1.5rem;
+  align-content: start;
+}
+/* Keeps a focused field clear of the summary pinned above it. */
+.c-form :is(input, textarea, a, button) {
+  scroll-margin-top: 9rem;
+}
+.c-form .notice h2 {
+  font-size: 1.35rem;
+}
+.c-form .notice ul:not([class]) {
+  padding-left: 1.2rem;
+}
+.c-lost {
+  gap: 0.75rem;
+}
+.c-others {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.6rem;
+}
+.c-others .button {
+  flex-direction: column;
+  width: 100%;
+  padding-inline: 0.5rem;
+  line-height: 1.2;
+}
+.c-others .figure {
+  white-space: nowrap;
+  font-size: 1.25rem;
+}
+.c-others small {
+  font-weight: 600;
+}
+/* These are buttons, not a bulleted list, whatever a notice does to its lists. */
+.c-lost .c-others {
+  padding: 0;
+}
+.c-lost .c-others li {
+  padding: 0;
+}
+.c-book {
+  min-height: 3.5rem;
+  font-size: 1.15rem;
+}
+@media (min-width: 52rem) {
+  .c-details {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    align-items: start;
+  }
+  .c-details .c-head {
+    grid-column: 1 / -1;
+  }
+  .c-summary {
+    grid-column: 2;
+    grid-row: 2;
+    top: 1rem;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin: 1.5rem 0 0;
+    padding: 1.5rem;
+    border: var(--rule);
+  }
+  .c-summary .c-cost-line {
+    grid-column: 1;
+    grid-row: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 0.75rem;
+    border-top: var(--rule);
+  }
+  .c-summary .c-zone {
+    display: block;
+  }
+  .c-summary[data-lost] {
+    position: sticky;
+  }
+  .c-form {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+
+/* ---- The ticket: a tag tied to the bike ---- */
+
+.c-ticket {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 3rem;
+  max-width: 60rem;
+}
+/* Two layers, because a border can't follow clipped corners: ink behind, paint just inside. */
+.c-tag,
+.c-tag-face {
+  --cut: 2.5rem;
+  clip-path: polygon(
+    var(--cut) 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    0 100%,
+    0 var(--cut)
+  );
+}
+.c-tag {
+  align-self: start;
+  padding: 3px;
+  background: var(--ink);
+}
+.c-tag-face {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding: 5rem 1.25rem 1.5rem;
+  background: var(--paint);
+}
+.c-hole {
+  position: absolute;
+  top: 1.4rem;
+  left: 50%;
+  translate: -50%;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: var(--white);
+  box-shadow: 0 0 0 7px var(--paint-deep);
+}
+.c-ref {
+  text-align: center;
+  border-bottom: 3px dashed var(--ink);
+  padding-bottom: 0.75rem;
+}
+.c-ref .figure {
+  font-size: clamp(3.5rem, 17vw, 5.5rem);
+  font-weight: 850;
+  line-height: 1;
+}
+.c-tag dl > div {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--ink);
+}
+.c-tag dl > div:last-child {
+  border-bottom: 0;
+}
+.c-tag dt {
+  font-weight: 700;
+}
+.c-big {
+  font-size: 1.5rem;
+}
+.c-tag[data-cancelled] .c-tag-face {
+  background: #edf1f0;
+}
+.c-tag[data-cancelled] .c-hole {
+  box-shadow: 0 0 0 7px #cbd6d3;
+}
+.c-stamp {
+  justify-self: center;
+  rotate: -5deg;
+  padding: 0.2rem 1rem;
+  border: 5px double var(--orange-deep);
+  background: var(--white);
+  color: var(--orange-deep);
+  font-size: clamp(1.5rem, 8vw, 2.25rem);
+  font-weight: 850;
+  font-stretch: 125%;
+  text-transform: uppercase;
+}
+.c-after {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding-top: 1.5rem;
+}
+.c-ticket a[href^="tel:"] {
+  white-space: nowrap;
+}
+.c-subhead {
+  font-size: 1.25rem;
+}
+.c-late {
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 0.5rem;
+  border-top: var(--rule);
+}
+.c-cancel {
+  border-block: var(--rule);
+}
+.c-cancel summary {
+  padding-block: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.c-cancel form {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  padding-bottom: 1rem;
+}
+@media (min-width: 52rem) {
+  .c-ticket {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+  .c-ticket .c-head {
+    grid-column: 1 / -1;
+  }
+  .c-after {
+    padding-top: 0;
+  }
+}
+
+@media print {
+  body:has(.c-tag) :is(.demo-bar, .shop-bar, .foot, .skip),
+  .c-after,
+  .c-ticket .c-head {
+    display: none;
+  }
+  .c-ticket {
+    display: block;
+  }
+  .c-tag,
+  .c-tag-face {
+    clip-path: none;
+  }
+  .c-tag {
+    padding: 0;
+    background: none;
+    border: 3px solid var(--ink);
+    break-inside: avoid;
+  }
+  .c-tag-face {
+    print-color-adjust: exact;
+    background: var(--white);
+  }
+}

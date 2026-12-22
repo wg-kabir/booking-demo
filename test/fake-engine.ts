@@ -33,7 +33,7 @@ export const services: Service[] = [
   {
     id: "flat",
     name: "Flat fix",
-    blurb: "New tube, tyre checked for glass, both wheels pumped up.",
+    blurb: "New tube, tire checked for glass, both wheels pumped up.",
     minutes: 30,
     priceCents: 1800,
     part: "tyre",
