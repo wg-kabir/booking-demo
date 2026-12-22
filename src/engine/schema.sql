@@ -55,8 +55,9 @@ CREATE TABLE IF NOT EXISTS bookings (
 ) STRICT;
 CREATE INDEX IF NOT EXISTS bookings_by_start ON bookings (starts_at);
 
+-- AUTOINCREMENT, so an old "free it" button can't reach a newer block that got the same number.
 CREATE TABLE IF NOT EXISTS blocks (
-  id        INTEGER PRIMARY KEY,
+  id        INTEGER PRIMARY KEY AUTOINCREMENT,
   starts_at INTEGER NOT NULL CHECK (starts_at % 900 = 0),
   quarters  INTEGER NOT NULL CHECK (quarters BETWEEN 1 AND 100),
   reason    TEXT NOT NULL
@@ -82,11 +83,15 @@ CREATE TRIGGER IF NOT EXISTS booking_holds_its_time AFTER INSERT ON bookings
 WHEN NEW.status = 'booked' BEGIN
   INSERT INTO held_quarters (quarter, booking_id)
     SELECT NEW.starts_at + n * 900, NEW.id FROM steps WHERE n < NEW.quarters;
+  SELECT RAISE(ABORT, 'a booking must hold all of its time')
+    WHERE (SELECT count(*) FROM held_quarters WHERE booking_id = NEW.id) <> NEW.quarters;
 END;
 
 CREATE TRIGGER IF NOT EXISTS block_holds_its_time AFTER INSERT ON blocks BEGIN
   INSERT INTO held_quarters (quarter, block_id)
     SELECT NEW.starts_at + n * 900, NEW.id FROM steps WHERE n < NEW.quarters;
+  SELECT RAISE(ABORT, 'a block must hold all of its time')
+    WHERE (SELECT count(*) FROM held_quarters WHERE block_id = NEW.id) <> NEW.quarters;
 END;
 
 CREATE TRIGGER IF NOT EXISTS cancelling_frees_the_time AFTER UPDATE OF status ON bookings
@@ -94,7 +99,7 @@ WHEN NEW.status = 'cancelled' BEGIN
   DELETE FROM held_quarters WHERE booking_id = NEW.id;
 END;
 
-CREATE TRIGGER IF NOT EXISTS unblocking_frees_the_time BEFORE DELETE ON blocks BEGIN
+CREATE TRIGGER IF NOT EXISTS unblocking_frees_the_time AFTER DELETE ON blocks BEGIN
   DELETE FROM held_quarters WHERE block_id = OLD.id;
 END;
 
@@ -105,7 +110,18 @@ CREATE TRIGGER IF NOT EXISTS held_time_is_not_taken_over BEFORE INSERT ON held_q
 WHEN EXISTS (SELECT 1 FROM held_quarters WHERE quarter = NEW.quarter) BEGIN
   SELECT RAISE(ABORT, 'held_quarters.quarter is already held');
 END;
-CREATE TRIGGER IF NOT EXISTS bookings_do_not_move BEFORE UPDATE OF id, starts_at, quarters ON bookings BEGIN
+CREATE TRIGGER IF NOT EXISTS bookings_are_not_replaced BEFORE INSERT ON bookings BEGIN
+  SELECT RAISE(ABORT, 'bookings.reference is already used')
+    WHERE EXISTS (SELECT 1 FROM bookings WHERE reference = NEW.reference);
+  SELECT RAISE(ABORT, 'that booking already exists')
+    WHERE EXISTS (SELECT 1 FROM bookings WHERE id = NEW.id OR token_hash = NEW.token_hash);
+END;
+CREATE TRIGGER IF NOT EXISTS blocks_are_not_replaced BEFORE INSERT ON blocks
+WHEN EXISTS (SELECT 1 FROM blocks WHERE id = NEW.id) BEGIN
+  SELECT RAISE(ABORT, 'that block already exists');
+END;
+CREATE TRIGGER IF NOT EXISTS bookings_do_not_move
+BEFORE UPDATE OF id, reference, token_hash, starts_at, quarters ON bookings BEGIN
   SELECT RAISE(ABORT, 'a booking cannot move: cancel it and book again');
 END;
 CREATE TRIGGER IF NOT EXISTS bookings_stay_cancelled BEFORE UPDATE OF status ON bookings
@@ -124,6 +140,10 @@ END;
 CREATE TRIGGER IF NOT EXISTS booked_time_is_not_freed BEFORE DELETE ON held_quarters
 WHEN EXISTS (SELECT 1 FROM bookings WHERE id = OLD.booking_id AND status = 'booked') BEGIN
   SELECT RAISE(ABORT, 'this time belongs to a booking: cancel the booking instead');
+END;
+CREATE TRIGGER IF NOT EXISTS blocked_time_is_not_freed BEFORE DELETE ON held_quarters
+WHEN EXISTS (SELECT 1 FROM blocks WHERE id = OLD.block_id) BEGIN
+  SELECT RAISE(ABORT, 'this time belongs to a block: remove the block instead');
 END;
 
 -- Stands in for an email provider. Nothing is sent.
