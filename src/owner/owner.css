@@ -1,0 +1,551 @@
+/* Owner side: a workshop job board. Paint for what is booked, hatching for what is blocked. */
+
+.o-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.o-nav a,
+.o-nav button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.o-nav a:hover,
+.o-nav button:hover {
+  text-decoration: underline;
+}
+.o-nav a[aria-current] {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* The painted panel that opens a page. */
+.o-hero {
+  background: var(--paint);
+  border-bottom: var(--rule);
+  padding-block: 0.5rem 1.5rem;
+}
+.o-hero h1 {
+  max-width: 24ch;
+  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3.25rem);
+  line-height: 1.08;
+}
+.o-date {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+.o-back {
+  display: inline-block;
+  padding-block: 0.6rem;
+}
+.o-countdown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+.o-countdown strong {
+  font-size: clamp(2.75rem, 2rem + 4vw, 5rem);
+  line-height: 1;
+}
+.o-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.5rem;
+  margin-top: 1rem;
+}
+.o-totals dt {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.o-totals dd {
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem);
+  line-height: 1.1;
+}
+.o-stamp {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  border: 3px solid var(--ink);
+  background: var(--white);
+  font-weight: 800;
+  font-stretch: 125%;
+}
+
+.o-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 1rem;
+}
+.o-steps,
+.o-jump {
+  display: flex;
+  gap: 0.5rem;
+}
+.o-steps .button {
+  min-width: 2.75rem;
+}
+.o-jump input {
+  width: 11.5rem;
+  min-height: 2.75rem;
+  padding-block: 0.3rem;
+}
+.o-flash {
+  margin-bottom: 1rem;
+}
+/* The class switches off the bullets that base.css keeps for bare lists. */
+.o-list[class] {
+  list-style: disc;
+  padding-left: 1.1rem;
+}
+.o-list li {
+  padding-block: 0.25rem;
+}
+
+/* The day: a ruler of quarter-hours beside the block form. */
+.o-day {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+.o-ruler {
+  --q: 1.625rem;
+  --labels: 4rem;
+  position: relative;
+  height: calc(var(--quarters) * var(--q));
+  margin-block: 0.75rem 0;
+}
+.o-hour {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--at) * var(--q));
+  height: calc(4 * var(--q));
+  border-top: 2px solid var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.o-slots {
+  position: absolute;
+  inset: 0 0 0 var(--labels);
+  /* Stripes mean shut. Open time is painted over them, hour by hour. */
+  background: repeating-linear-gradient(-45deg, #dbe7e3 0 6px, transparent 6px 12px);
+  border-bottom: var(--rule);
+}
+.o-slot {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--at) * var(--q));
+  height: calc(var(--len) * var(--q));
+  background: var(--white);
+  border-top: var(--hairline);
+}
+.o-free,
+.o-job,
+.o-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 100%;
+  overflow: hidden;
+}
+.o-free {
+  align-items: flex-end;
+  justify-content: center;
+  padding-right: 0.75rem;
+  text-decoration: none;
+}
+.o-plus {
+  color: var(--ink-soft);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.o-free:hover {
+  background: var(--paint-pale);
+}
+.o-job,
+.o-block {
+  padding: 0.2rem 0.6rem;
+  border: var(--rule);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+.o-job {
+  background: var(--paint);
+  border-left-width: 10px;
+  text-decoration: none;
+}
+.o-job:hover {
+  background: var(--paint-deep);
+}
+.o-job.o-past {
+  background: var(--paint-pale);
+}
+.o-job:focus-visible,
+.o-free:focus-visible {
+  outline-offset: -3px;
+}
+.o-block {
+  background: var(--hatch);
+}
+.o-block p {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 0 0.35rem;
+  background: var(--white);
+}
+.o-line {
+  display: block;
+  flex: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.o-short {
+  padding-block: 0;
+  justify-content: center;
+}
+.o-short .o-line:nth-of-type(2) {
+  display: none;
+}
+.o-now {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--at) * var(--q));
+  border-top: 3px solid var(--orange);
+  pointer-events: none;
+}
+.o-now span {
+  position: absolute;
+  left: 0;
+  top: -0.85rem;
+  padding: 0 0.3rem;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.o-shut-day {
+  display: grid;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: var(--rule);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--paint-pale) 0 14px,
+    var(--white) 14px 18px
+  );
+}
+.o-shut-day p {
+  max-width: 30rem;
+}
+
+.o-side {
+  display: grid;
+  gap: 2rem;
+}
+.o-panel {
+  display: grid;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  border-top: 8px solid var(--ink);
+}
+.o-form {
+  display: grid;
+  gap: 0.9rem;
+}
+.o-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.o-blocks li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-bottom: var(--hairline);
+}
+
+/* The week: seven stacked rows on a phone, seven columns once there is room. */
+.o-week {
+  display: grid;
+  border-top: var(--rule);
+}
+.o-col {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.4rem 0.75rem;
+  padding: 0.75rem 0.5rem;
+  border-bottom: var(--rule);
+}
+.o-col h2 {
+  font-size: 1.35rem;
+}
+/* The whole day is one target. */
+.o-daylink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.o-col:hover {
+  background: var(--paint-pale);
+}
+.o-today .o-daylink {
+  background: var(--ink);
+  color: var(--white);
+  padding-inline: 0.35rem;
+  text-decoration: none;
+}
+.o-count {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.o-shape {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 1.25rem;
+  overflow: hidden;
+  background: repeating-linear-gradient(-45deg, #dbe7e3 0 6px, transparent 6px 12px);
+}
+.o-open,
+.o-bit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--from);
+  width: var(--size);
+}
+.o-open {
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px #b9cfc8;
+}
+.o-bit {
+  overflow: hidden;
+  border: 1px solid var(--ink);
+}
+.o-bit span {
+  display: none;
+}
+.o-bit-job {
+  background: var(--paint-deep);
+}
+.o-bit-block {
+  background: var(--hatch);
+}
+
+.o-page {
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+  display: grid;
+  gap: 1rem;
+}
+/* Narrow content, but still starting on the same left edge as everything else. */
+.o-narrow > * {
+  max-width: 46rem;
+}
+.o-detail {
+  padding-top: 1rem;
+}
+
+.o-facts {
+  margin-block: 1rem 2rem;
+  border-top: var(--rule);
+}
+.o-facts div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.7rem;
+  border-bottom: var(--hairline);
+}
+.o-facts dt {
+  font-weight: 700;
+}
+.o-mailto {
+  display: inline-block;
+  overflow-wrap: anywhere;
+}
+.o-cancel summary {
+  list-style: none;
+}
+.o-cancel summary::-webkit-details-marker {
+  display: none;
+}
+.o-cancel[open] form {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 2px solid var(--orange-deep);
+}
+
+.o-hours {
+  border-top: var(--rule);
+}
+.o-hours li {
+  padding-block: 1.25rem;
+  border-bottom: var(--rule);
+}
+.o-hoursform {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 0.75rem 1.25rem;
+}
+.o-hours h2 {
+  align-self: center;
+  font-size: 1.35rem;
+}
+.o-hours fieldset {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.o-hours .button {
+  grid-column: 1 / -1;
+}
+.o-hours .notice {
+  grid-column: 1 / -1;
+}
+.o-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.o-switch input {
+  width: 1.6rem;
+  min-height: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+}
+.o-switch input:checked {
+  background: var(--ink);
+  box-shadow: inset 0 0 0 4px var(--white);
+}
+/* A closed day's times stay editable, only quieter, so it can be opened in one go. */
+.o-hoursform:has(.o-switch input:not(:checked)) fieldset {
+  opacity: 0.75;
+}
+
+.o-mail {
+  display: grid;
+  gap: 1.25rem;
+}
+.o-mail article {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem 1.15rem;
+  border: var(--rule);
+}
+.o-mail h2 {
+  font-size: 1.2rem;
+}
+.o-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-top: 0.75rem;
+  border-top: var(--hairline);
+}
+
+.o-gate {
+  min-height: 100%;
+  padding-block: clamp(2rem, 8vw, 5rem);
+}
+.o-card {
+  display: grid;
+  gap: 1rem;
+  max-width: 26rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 5vw, 2.25rem);
+  border: var(--rule);
+  background: var(--white);
+}
+
+@media (min-width: 44rem) {
+  .o-hoursform {
+    grid-template-columns: 10rem 5rem minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+  .o-hours fieldset,
+  .o-hours .button {
+    grid-column: auto;
+  }
+  .o-hours h2,
+  .o-switch {
+    align-self: end;
+    min-height: 3rem;
+    display: flex;
+    align-items: center;
+  }
+}
+@media (min-width: 62rem) {
+  .o-day {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+  }
+  .o-side {
+    position: sticky;
+    top: 1rem;
+  }
+  .o-week {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    border-left: var(--rule);
+  }
+  .o-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.5rem 0.25rem;
+    border-right: var(--rule);
+  }
+  .o-shape {
+    align-self: stretch;
+    height: 40rem;
+    margin-top: 0.25rem;
+  }
+  .o-open,
+  .o-bit {
+    left: 0;
+    right: 0;
+    width: auto;
+    top: var(--from);
+    bottom: auto;
+    height: var(--size);
+  }
+  .o-bit {
+    padding: 0.1rem 0.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+  }
+  .o-bit span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .o-bit-job {
+    background: var(--paint);
+  }
+  .o-bit-block span {
+    background: var(--white);
+  }
+}
