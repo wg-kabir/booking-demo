@@ -113,10 +113,13 @@
   }
 }
 
-@media (max-width: 22rem) {
+/* Narrow tiles: keep "Booked" on one line. */
+@media (max-width: 27rem) {
   .p-riders li {
-    padding-inline: 0.3rem;
+    padding-inline: 0.2rem;
   }
+}
+@media (max-width: 24rem) {
   .p-riders .small {
     font-size: 0.8125rem;
   }
